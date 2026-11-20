@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar: pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="app" aria-busy="true">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <p class="kicker">Token launch radar</p>
+        <h1>Which pre-token protocol is worth farming next?</h1>
+        <p class="lede">Every protocol below either records no token yet or is on the house watchlist. Each one is ranked by an implied value the model derives from the snapshot's own figures — its TVL, its seven-day growth, how long it has run with no token, and what tokens in its category already trade for.</p>
+      </div>
+      <dl class="stats" id="stats"></dl>
+    </div>
+  </header>
+
+  <section class="model" id="model" aria-label="How the radar values a launch"></section>
+
+  <section class="controls" aria-label="Board controls">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="pre-token" role="tab">Pre-token board</button>
+      <button type="button" class="tab" data-tab="live" role="tab">Live tokens</button>
+    </div>
+    <div class="filters">
+      <label>Search <input type="search" id="q" placeholder="Name or slug" autocomplete="off"></label>
+      <label>Category <select id="category"><option value="all">All categories</option></select></label>
+      <label>Chain <select id="chain"><option value="all">All chains</option></select></label>
+      <label>Sort by <select id="sort">
+        <option value="implied">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="change">7-day change</option>
+        <option value="age">Age</option>
+      </select></label>
+      <label class="check"><input type="checkbox" id="watchlist-only"> Watchlist only</label>
+    </div>
+  </section>
+
+  <section class="board" id="board-wrap">
+    <p class="count" id="count"></p>
+    <div class="table-wrap">
+      <table id="board">
+        <thead><tr>
+          <th class="num">#</th>
+          <th>Protocol</th>
+          <th>Category</th>
+          <th>Chains</th>
+          <th class="num">TVL</th>
+          <th class="num">7-day</th>
+          <th class="num">Age</th>
+          <th class="num">Implied value</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="empty" hidden>No protocol matches these filters.</p>
+  </section>
+
+  <section class="live" id="live-wrap" hidden>
+    <p class="count" id="live-count"></p>
+    <div class="table-wrap">
+      <table id="live">
+        <thead><tr>
+          <th>Protocol</th>
+          <th>Category</th>
+          <th>Chains</th>
+          <th class="num">TVL</th>
+          <th class="num">Market cap</th>
+          <th class="num">7-day</th>
+        </tr></thead>
+        <tbody id="live-rows"></tbody>
+      </table>
+    </div>
+    <p class="note">These tokens already trade, so the board shows the market's own value for them instead of a model's claim. They are kept apart from the ranked board on purpose: a launch radar ranks what has not launched yet.</p>
+  </section>
+
+  <aside class="detail" id="detail" hidden aria-label="Protocol detail"></aside>
+
+  <footer class="foot">
+    <p>Data: one sealed DefiLlama snapshot, fetched once. The board says a protocol records no token, never that it has none. Implied values are this radar's own claim, never a promise that a token will be issued or what it will be worth.</p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
