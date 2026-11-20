@@ -67,8 +67,7 @@ p { margin: 0 0 10px; }
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 10px 12px;
-  overflow-x: auto;
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 .peers { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; padding: 0; list-style: none; }
 .peers li { font-size: 13px; color: var(--muted); }

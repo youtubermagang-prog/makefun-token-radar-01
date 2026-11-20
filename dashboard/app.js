@@ -66,6 +66,7 @@
       ['Protocols scanned', String(DATA.rows.length + DATA.live_size)],
       ['Watchlist covered', DATA.watchlist_size + ' / ' + DATA.watchlist_size],
       ['Board rows', String(DATA.board_size)],
+      ['Live set aside', String(DATA.live_size)],
       ['Model', DATA.model_version],
     ];
     items.forEach(function (kv) {
@@ -214,6 +215,7 @@
   }
   function readHash() {
     var params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    state.q = ''; state.category = 'all'; state.chain = 'all'; state.sort = 'implied'; state.watchlistOnly = false; state.selected = null;
     if (params.get('q')) { state.q = params.get('q'); qInput.value = state.q; }
     if (params.get('category')) { state.category = params.get('category'); catSelect.value = state.category; }
     if (params.get('chain')) { state.chain = params.get('chain'); chainSelect.value = state.chain; }
@@ -221,6 +223,11 @@
     if (params.get('watchlist') === '1') { state.watchlistOnly = true; watchOnly.checked = true; }
     if (params.get('tab')) state.tab = params.get('tab');
     if (params.get('p')) state.selected = params.get('p');
+    qInput.value = state.q;
+    catSelect.value = state.category;
+    chainSelect.value = state.chain;
+    sortSelect.value = state.sort;
+    watchOnly.checked = state.watchlistOnly;
   }
   function writeHash() {
     var params = new URLSearchParams();
@@ -248,6 +255,7 @@
   renderRows();
   renderDetail();
   if (state.tab === 'live') setTab('live');
+  window.addEventListener('hashchange', function () { readHash(); renderRows(); renderDetail(); });
   app.setAttribute('aria-busy', 'false');
   window.__shotReady = true;
 })();
