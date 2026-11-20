@@ -1,5 +1,9 @@
 # Token Radar — Build the best token launch radar
 
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/Danielhtp/makefun-token-radar-01/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/Danielhtp/makefun-token-radar-01/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
 A program plus the dashboard it writes: it reads one sealed DefiLlama snapshot,
 ranks every genuine pre-token launch candidate by an implied value derived from
 the snapshot's own figures, and hands in a static dashboard a reader can use to
@@ -47,3 +51,7 @@ network: open `out/dashboard/index.html` in a browser.
 - `vendor/makefun-board.ts` — the kit's dossier library, vendored as shipped
 - `dashboard/` — the static page (index.html, app.css, app.js)
 - `screenshots/` — the board, a protocol's detail view, a filtered view
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=1bm4cg70&utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
